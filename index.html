@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b18">
+  <meta name="description" content="A modern, neon-lit Rock Paper Scissors game.">
+  <title>Neon Showdown — Rock Paper Scissors</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient--blue" aria-hidden="true"></div>
+  <div class="ambient ambient--purple" aria-hidden="true"></div>
+
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Showdown home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>NEON<span class="brand-accent">SHOWDOWN</span></span>
+      </a>
+      <div class="round-pill"><span class="status-dot"></span> ARCADE MODE</div>
+    </header>
+
+    <section class="intro" aria-labelledby="game-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> THE CLASSIC, RECHARGED <span class="eyebrow-line"></span></p>
+      <h1 id="game-title">Rock Paper <span>&amp;</span> Scissors</h1>
+      <p class="subtitle">Make your move. Outsmart the machine.</p>
+    </section>
+
+    <section class="scoreboard glass-card" aria-label="Game scoreboard">
+      <div class="score-item">
+        <span class="score-label">YOU</span>
+        <strong class="score-number score-number--player" id="player-score">0</strong>
+        <span class="score-caption">WINS</span>
+      </div>
+      <div class="score-divider" aria-hidden="true"></div>
+      <div class="score-item">
+        <span class="score-label">DRAWS</span>
+        <strong class="score-number score-number--draw" id="draw-score">0</strong>
+        <span class="score-caption">EVEN</span>
+      </div>
+      <div class="score-divider" aria-hidden="true"></div>
+      <div class="score-item">
+        <span class="score-label">CPU</span>
+        <strong class="score-number score-number--cpu" id="computer-score">0</strong>
+        <span class="score-caption">WINS</span>
+      </div>
+    </section>
+
+    <section class="arena glass-card" aria-label="Game arena">
+      <div class="versus-side">
+        <span class="side-label">YOUR MOVE</span>
+        <div class="choice-orb" id="player-choice" aria-label="Your choice">
+          <span class="choice-emoji" aria-hidden="true">?</span>
+        </div>
+        <span class="choice-name" id="player-choice-name">READY?</span>
+      </div>
+      <div class="versus-center">
+        <div class="versus-rule"></div>
+        <span class="versus-text" id="countdown" aria-live="polite">VS</span>
+        <div class="versus-rule"></div>
+      </div>
+      <div class="versus-side">
+        <span class="side-label">COMPUTER</span>
+        <div class="choice-orb choice-orb--computer" id="computer-choice" aria-label="Computer choice">
+          <span class="choice-emoji" aria-hidden="true">?</span>
+        </div>
+        <span class="choice-name" id="computer-choice-name">WAITING</span>
+      </div>
+    </section>
+
+    <section class="play-section" aria-labelledby="pick-title">
+      <h2 id="pick-title">Choose your weapon</h2>
+      <div class="choice-buttons">
+        <button class="choice-button" type="button" data-choice="rock" aria-label="Choose rock">
+          <span class="button-emoji" aria-hidden="true">✊</span>
+          <span>ROCK</span>
+          <span class="button-shortcut" aria-hidden="true">01</span>
+        </button>
+        <button class="choice-button" type="button" data-choice="paper" aria-label="Choose paper">
+          <span class="button-emoji" aria-hidden="true">✋</span>
+          <span>PAPER</span>
+          <span class="button-shortcut" aria-hidden="true">02</span>
+        </button>
+        <button class="choice-button" type="button" data-choice="scissors" aria-label="Choose scissors">
+          <span class="button-emoji" aria-hidden="true">✌️</span>
+          <span>SCISSORS</span>
+          <span class="button-shortcut" aria-hidden="true">03</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="result-panel" aria-live="polite" aria-atomic="true">
+      <p class="result-message" id="result-message">The arena is yours.</p>
+      <p class="fun-message" id="fun-message">Pick a move to start the showdown.</p>
+    </section>
+
+    <footer class="game-footer">
+      <p>ROUNDS PLAYED <strong id="round-count">0</strong></p>
+      <button class="reset-button" id="reset-button" type="button">
+        <span aria-hidden="true">↻</span> RESET GAME
+      </button>
+    </footer>
+  </main>
+</body>
+</html>
